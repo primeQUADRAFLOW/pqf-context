@@ -4,7 +4,7 @@
 > `00_Shared_Context/BOOT_BRIEF.md` ただ1つで、このページはそこから機械生成されています。
 > このページを編集しても正典は変わりません（次回の発行で上書きされます）。
 >
-> 内容ID: `7c4cc594c7cc9944`（正典が変わるとこの値が変わります）
+> 内容ID: `e1aca96cdc2d6e79`（正典が変わるとこの値が変わります）
 
 ---
 
@@ -44,7 +44,7 @@
   - **FaceLock は全面禁止（2026-11-23 オーナー決定・品質劣化のため）**: `lock_min` 等の顔寄せ後処理（inswapper による顔差し替え・混合）はどの経路でも使わない。日次から `realism_portrait.make` を呼ぶ時は必ず `facelock=False` を渡す（同関数の既定 `True` は他スクリプト用で日次には使わない）。
   - **本人度の確認と合格ライン**: FaceLock なしの**生の** ArcFace 一致度を `best_sim`（または `python .claude/skills/h3-adult-video-prompt/scripts/facelock.py score --ref <rei|jura|yua|mao> <画像>`＝採点だけ・顔は変えない）で必ず実測して台帳へ記録する。**合格ラインは生 `0.65`**（`LORA_RAW_PASS`・下げない）。旧 0.80 は FaceLock 仕上げ後の値なので使わない。未達は乱数を変えて作り直し（1枚あたり `MAX_ATTEMPTS = 2` 回・良い方を採用・届かなければ `pass=false` で記録）。測らずに「本人再現を確認」と書かない。
   - **日次の段取り**: 生成順 `rei → jura → mao → yua`、1人12枚×4人＝48枚/日、時間枠ガード7.5時間。
-  - **肌質**: 顔・首のほくろ・シミ・そばかすは出さない（Qwen-Edit 側は `free of moles, freckles, or dark spots` を指示済み）。チーク（頬紅・赤らみ）・シワ・ほうれい線・長い額も避ける。
+  - **肌質・ほくろ禁止（2026-12-11 オーナー厳命・全人物画像共通ルール）**: ほくろは生成のたびに位置が変わり顔の一貫性を壊すため、顔・首・胸元にほくろ・シミ・そばかすを出さない。**プロンプトに `moles` / `freckles` / `beauty marks` 等の禁止語を書かない**（`free of moles` 等の否定文でもAIが単語に引っ張られて逆に描く＋`cfg=1.0` 系はネガ無効）。肌は肯定語のみ（`clear even unblemished skin` 等）で指定し、ネガが効く `cfg>1` モデルのみネガ欄へ `mole, moles, freckles, beauty mark` を入れる。参照画像にもほくろを残さず、目視でほくろが出た画像は一致度が高くても無条件NG（作り直し）。チーク・シワ・ほうれい線・長い額も避ける。
 - **mao・mblue の公式音声（2026-12-02 オーナー確定）**: 確定見本 `31_Media/voice_mao_20261125/original_20s/mao_original_20s_v5.wav` の仕様で **mao と mblue を統一**（入口=`40_Infrastructure/mao_voice/mao_voice.py`・`40_Infrastructure/mblue_voice.py`／参照=`mao_ref_clean_v4.wav`＋`_text.txt`／Qwen3-TTS `icl`・温度1.05・等倍1.0x・F0中央 240〜262Hz・ピーク0.90・EQ/部屋ノイズ後付け禁止）。
 
 ## 今の最優先（WHAT NOW）
