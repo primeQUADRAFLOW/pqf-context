@@ -4,7 +4,7 @@
 > `00_Shared_Context/BOOT_BRIEF.md` ただ1つで、このページはそこから機械生成されています。
 > このページを編集しても正典は変わりません（次回の発行で上書きされます）。
 >
-> 内容ID: `333da8ffd070af56`（正典が変わるとこの値が変わります）
+> 内容ID: `8944ea8a5da48bce`（正典が変わるとこの値が変わります）
 
 ---
 
@@ -37,7 +37,7 @@
 - **「勝手に使用しない」**: オーナーからの指示がない一般的なプロンプト（「若い日本人女性」「カップル」等）に対して、AIが自己判断で勝手に4美女のLoRAやアセットを使用しない。
 - **「指定時はその通りに作る」**: オーナーから4美女の明示的な指定（「yuaで」「4美女を使って」等）があった場合は、指示・指定通りに4美女を使用して動画・画像を確実に制作する。
 - **過去の「動画に使用しない／絶対使用禁止」は誤認の元なので削除・撤廃**: 「4美女は動画に使用しない」という全面禁止ルールは存在しない。誤認を招く過去の記述は無効。
-- **Instagramに出す3美女の線（2026-11-12 オーナー指示）**: **maoは完全SFW**（谷間・水着・下着は不可）。**rei・juraはランジェリー・谷間・水着まで可**（NSFWは不可）。juraはIGでは暗い茶髪（2026-10-27分以降の画像）に揃える。1投稿は同じ場面の2〜3枚（悪い1枚は外して2枚で出す）。手足・撮り方・人物が不自然な画像は出さない。投稿の入口はApp65（関所で機械的に停止）。**各垢は「その子1人のアカウント」として見せる**＝キャプション・告知で人数（3人等）や他の垢名・他の子の画像を出さない（オーナー指示 2026-11-13）。**例外は @pqf_mblue だけ＝ハブ役として他垢の紹介・メンション可**（オーナー決定 2026-11-15。3美女の垢側は従来どおり）。**@pqf_mblue は毎日21:00に1件**＝`10_Projects/App35_mblue/mblue_daily_post.py`（タスク `PQF_mblue_DailyPost`・キュー `daily_queue/pending/`・App65とは独立・mblue画像は正規デザインのみ）。告知は文字だけの「会えるAI美女 始動」（build_ig_story.py aeru_launch）。動画も投稿する（声なし・音楽なし）。**週次（オーナー決定A・2026-11-13）**: 毎週木曜10:00に `PQF_IG3_Weekly` がピックを起こし `10_Projects/App65_BeautyInstaSelector/WEEKLY_RUNBOOK.md` の手順で翌週分の候補をTelegramに送ってOK待ち。オーナーの「IG OK」等を受けたら `python 10_Projects/App65_BeautyInstaSelector/tools/weekly_ig.py approve` で予約（OK前に予約しない）。
+- **Instagramに出す3美女の線（2026-11-12 オーナー指示）**: **maoは完全SFW**（谷間・水着・下着は不可）。**rei・juraはランジェリー・谷間・水着まで可**（NSFWは不可）。**日次生成の rei・jura は 2026-12-16分から露出アップ**（4場面すべて谷間強調・ランジェリー風・水着など＝`daily_situations.yaml` の `outfit_exposed`・2026-12-14 PQF指示。mao は完全SFWのまま）。juraはIGでは暗い茶髪（2026-10-27分以降の画像）に揃える。1投稿は同じ場面の2〜3枚（悪い1枚は外して2枚で出す）。手足・撮り方・人物が不自然な画像は出さない。投稿の入口はApp65（関所で機械的に停止）。**各垢は「その子1人のアカウント」として見せる**＝キャプション・告知で人数（3人等）や他の垢名・他の子の画像を出さない（オーナー指示 2026-11-13）。**例外は @pqf_mblue だけ＝ハブ役として他垢の紹介・メンション可**（オーナー決定 2026-11-15。3美女の垢側は従来どおり）。**@pqf_mblue は毎日21:00に1件**＝`10_Projects/App35_mblue/mblue_daily_post.py`（タスク `PQF_mblue_DailyPost`・キュー `daily_queue/pending/`・App65とは独立・mblue画像は正規デザインのみ）。告知は文字だけの「会えるAI美女 始動」（build_ig_story.py aeru_launch）。動画も投稿する（声なし・音楽なし）。**週次（オーナー決定A・2026-11-13）**: 毎週木曜10:00に `PQF_IG3_Weekly` がピックを起こし `10_Projects/App65_BeautyInstaSelector/WEEKLY_RUNBOOK.md` の手順で翌週分の候補をTelegramに送ってOK待ち。オーナーの「IG OK」等を受けたら `python 10_Projects/App65_BeautyInstaSelector/tools/weekly_ig.py approve` で予約（OK前に予約しない）。
 - **美女画像生成の正典（2026-11-24 オーナー決定・LoRA 方式へ差し戻し／2026-11-25 05:00 の日次から有効）**:
   - **エンジン**: ローカルComfyUI 8188（無料）。**既定は LoRA 方式**＝1枚目 **Krea2＋顔LoRA**（`realism_portrait.make`・method `krea2`）、同じ場面の2・3枚目は1枚目を参照画像にした **Qwen-Image-Edit 2511**（method `qwen_edit_from_1`・服を完全に揃える）。本番は `10_Projects/App_C02_GenStudio/ai_beauty/daily_beauty.py`（`DEFAULT_ENGINE = "krea2"` 固定・環境変数での切替は廃止）。
   - **H3-Image は明示時のみ**: `daily_beauty.py run --engine=h3` を手で付けた時だけ使う手動用（コードは残置）。日次・Instagram選定候補・個別美女生成の既定にしない。H3 を使う時の `mao` 第1正本は額短め正規版 `31_Media/ai_beauty_daily/mao/20261118/mao_20261118_canon_short_forehead.png`（2026-11-18 オーナー決定・元の長い額に戻さない）。
