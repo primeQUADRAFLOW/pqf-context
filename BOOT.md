@@ -4,7 +4,7 @@
 > `00_Shared_Context/BOOT_BRIEF.md` ただ1つで、このページはそこから機械生成されています。
 > このページを編集しても正典は変わりません（次回の発行で上書きされます）。
 >
-> 内容ID: `8944ea8a5da48bce`（正典が変わるとこの値が変わります）
+> 内容ID: `23ca190a6a5cee1e`（正典が変わるとこの値が変わります）
 
 ---
 
@@ -43,7 +43,7 @@
   - **H3-Image は明示時のみ**: `daily_beauty.py run --engine=h3` を手で付けた時だけ使う手動用（コードは残置）。日次・Instagram選定候補・個別美女生成の既定にしない。H3 を使う時の `mao` 第1正本は額短め正規版 `31_Media/ai_beauty_daily/mao/20261118/mao_20261118_canon_short_forehead.png`（2026-11-18 オーナー決定・元の長い額に戻さない）。
   - **FaceLock は全面禁止（2026-11-23 オーナー決定・品質劣化のため）**: `lock_min` 等の顔寄せ後処理（inswapper による顔差し替え・混合）はどの経路でも使わない。日次から `realism_portrait.make` を呼ぶ時は必ず `facelock=False` を渡す（同関数の既定 `True` は他スクリプト用で日次には使わない）。
   - **本人度の確認と合格ライン**: FaceLock なしの**生の** ArcFace 一致度を必ず実測して台帳へ記録する。**基準は rei／jura／mao が「本番LoRAの学習画像の重心」**（rei 12枚／jura 8枚／mao 17枚の埋め込み平均＝`<char>_lora_centroid`・`build_lora_centroid_refs.py` が作る・2026-12-14 PQF決定）、**合格ラインは学習重心 `0.65`**（`LORA_CENTROID_PASS`・3人共通・下げない）。**yua は従来の正本 `yua`・生 `0.65`**（`YUA_RAW_PASS`・指示範囲外）。手で測る時は `python .claude/skills/h3-adult-video-prompt/scripts/facelock.py score --ref <rei|jura|mao>_lora_centroid <画像>`（採点だけ・顔は変えない）。台帳の `sim_basis`（`lora_centroid_v1`）で基準を区別し、`sim_basis` の無い2026-12-15分以前の行は旧基準（見本比・線0.80）＝過去分は書き換えない。0.65 に届かせるために FaceLock を使わない。未達は乱数を変えて作り直し（1枚あたり `MAX_ATTEMPTS = 2` 回）、届かなければ最良の1枚を `pass=false`（不合格）で記録し不足を数値で報告する＝**0.65未満を最良採用で合格扱いにしない**。動画の全コマ最小値（App65 `ARCFACE_PASS`）は別指標で 0.65 のまま。測らずに「本人再現を確認」と書かない。
-  - **日次の段取り**: 生成順 `rei → jura → mao → yua`、1人12枚×4人＝48枚/日、時間枠ガード7.5時間。
+  - **日次の段取り**: 生成順 `rei → jura → mao`、1人12枚×3人＝36枚/日、時間枠ガード7.5時間。**yua は毎日の生成から外した**（2026-12-14 PQF決定・日次タスクは `--chars=rei,jura,mao`）。
   - **1枚目のプロンプトは Strata（SC117 abliterated）が書く**（2026-12-13 PQF採用「この方式でいきます」）: 生成前に `ai_beauty/strata_prompt_stage.py` が全員分を一括で書かせ（構図は胸から上・顔は上1/3・45〜75語・顔を決める部分は日次と同じ物を前置）、Strata を止めて VRAM・RAM を返してから ComfyUI で生成する（同時稼働させない）。条件（空きRAM16GB等）が揃わない日は従来の `build_prompt` で作り、台帳の `prompt_src` に残す。
   - **肌質・ほくろ禁止（2026-12-11 オーナー厳命・全人物画像共通ルール）**: ほくろは生成のたびに位置が変わり顔の一貫性を壊すため、顔・首・胸元にほくろ・シミ・そばかすを出さない。**プロンプトに `moles` / `freckles` / `beauty marks` 等の禁止語を書かない**（`free of moles` 等の否定文でもAIが単語に引っ張られて逆に描く＋`cfg=1.0` 系はネガ無効）。肌は肯定語のみ（`clear even unblemished skin` 等）で指定し、ネガが効く `cfg>1` モデルのみネガ欄へ `mole, moles, freckles, beauty mark` を入れる。参照画像にもほくろを残さず、目視でほくろが出た画像は一致度が高くても無条件NG（作り直し）。チーク・シワ・ほうれい線・長い額も避ける。
 - **mao・mblue の公式音声（2026-12-02 オーナー確定）**: 確定見本 `31_Media/voice_mao_20261125/original_20s/mao_original_20s_v5.wav` の仕様で **mao と mblue を統一**（入口=`40_Infrastructure/mao_voice/mao_voice.py`・`40_Infrastructure/mblue_voice.py`／参照=`mao_ref_clean_v4.wav`＋`_text.txt`／Qwen3-TTS `icl`・温度1.05・等倍1.0x・F0中央 240〜262Hz・ピーク0.90・EQ/部屋ノイズ後付け禁止）。
