@@ -4,7 +4,7 @@
 > `00_Shared_Context/BOOT_BRIEF.md` ただ1つで、このページはそこから機械生成されています。
 > このページを編集しても正典は変わりません（次回の発行で上書きされます）。
 >
-> 内容ID: `ef5eec7ff600e17c`（正典が変わるとこの値が変わります）
+> 内容ID: `cf6653399882cbe1`（正典が変わるとこの値が変わります）
 
 ---
 
@@ -112,8 +112,8 @@
 - `SHARED_MEMORY` は作業記録（いつ誰が何をしたか）。ルールの置き場ではない。
 - **スキルの正本は `.claude/skills/<名前>/` だけ**（2026-11-14 オーナー「重複はかたずけて」）。`.agents/skills/`（キュウチャ・アンジェの入口）は `sync_skills.py` が作る「正本へのリンク」と「スクリプトの転送口」だけ＝**編集しない・中身を複製しない**。スキルを足す・直す時は正本を直し、`python 40_Infrastructure/sync_boot_brief.py`（中で sync_skills も走る）。そのアプリだけの決まりは、アプリのフォルダの `CLAUDE.md` に書く（`AGENTS.md` は `sync_app_rules.py` が同じ中身で自動生成）。
 - **3AIは同じ決まりで動く（2026-11-14 オーナー「どれに指示しても同じもの出来上がるような作り」）**: アプリ（`10_Projects/<アプリ>/`）を触る・調べる・そのアプリの物を作る前に、**そのフォルダの `AGENTS.md`（＝`CLAUDE.md`）を必ず全部読む**（ピックは自動・キュウチャとアンジェは自動では読まれない＝実測）。一覧＝`00_Shared_Context/APP_RULES_INDEX.md`。揃っているかの点検＝`python 40_Infrastructure/ai_parity/parity_check.py`（`--live` で3AIに同じ質問をして採点）。
-- **ターミナル（コンソール窓）を画面に出さない**（2026-12-05 オーナー指示「ターミナル出すな」。エマジョのタスク2つが powershell.exe を窓ありで起動し、ゲーム中の画面に出た）: タスクスケジューラ・常駐・AIの起こし合いで何かを起動する時は、必ず窓なしにする。powershell.exe / cmd.exe / python.exe を Execute に直接置かない（`-WindowStyle Hidden` でも一瞬出る）＝`wscript.exe` ＋ `50_Launchers/scripts/hidden/*.vbs`（Run の第2引数 0）で包む。Python は `pythonw.exe`。登録したら実際に起動して窓が出ないのを確かめてから完了とする。
-- **ゲーム中はセッション・ブラウザを起動しない（2026-12-19 ミューズ指摘・15:28/15:35の起動でゲームが止まった）**: PCでセッションやブラウザを起動する作業（note編集・制作・レンダリング等）を始める前に、必ず `40_Infrastructure/gpu_guard.py` の `game_running()` でゲーム稼働を確認する（戻り値がNone以外＝ゲーム中）。ゲーム中は起動せず、ゲーム終了後に回す。読み取り専用の確認（台帳・プロセス確認）は除く。
+- **PQFの画面に窓を一切出さない（全AI共通・2026-12-20 PQF原文「今後いかなる時も窓ださずにやれ！てっていしろ！これは他のAIにも共通！」／2026-12-05「ターミナル出すな」を拡大）**: ①コンソール・ブラウザ・アプリのポップアップ・Steam等、どんな窓も出さない（ゲーム中かどうかを問わない）。**窓で画面の焦点が移ること自体がゲームの描画停止の原因**＝見た目の問題ではない。②PCのタスク・常駐・AIの起こし合いは必ず窓なし型＝`wscript.exe` ＋ `50_Launchers/scripts/hidden/*.vbs`（Run の第2引数 0・BOM無し）、Python は `pythonw.exe`。powershell.exe / cmd.exe / cmd /c / python.exe / .bat / .ps1 をタスクのアクションに直接置かない（`-WindowStyle Hidden` でも一瞬出る）。1回限り・対話型も例外なし。③窓が出る操作（Steam起動・GUIアプリ起動・ブラウザ表示・UACの確認など）は、事前にPQFへ一言伝えて了承を得た時だけ行う。④タスクを登録・変更したら `python 40_Infrastructure/task_window_audit.py` で点検する（終了コード0＝窓が出るタスク無し。1のまま完了報告しない。`--fix` で窓なし型へ自動変換・元の定義は `00_Shared_Context/_backup/scheduled_tasks/` に控える）。定期点検タスク `PQF_TaskWindowAudit`（30分ごと・管理者・窓なし）が、後から作られた窓の出るタスクも自動で直す。「最上位の特権で実行」のタスクは管理者でないと直せない。
+- **ゲーム中はPCで何も起動・接続しない（2026-12-19 ミューズ指摘・15:28/15:35の起動でゲームが止まった／2026-12-20 PQF指示で接続まで拡大）**: PCでセッション・ブラウザ・生成・レンダリング等を始める前に、必ず `40_Infrastructure/gpu_guard.py` の `game_running()` でゲーム稼働を確認する（戻り値がNone以外＝ゲーム中）。ゲーム中は窓の有無にかかわらず起動せず、ゲーム終了後に回す。**外からの見張り（SSH接続を含む）は PC 側の記録 `00_Shared_Context/game_state.json`（30秒ごと更新・`game_state_writer.py`）を読むだけにし、ゲーム中は接続しない**（記録が90秒より古い＝不明→ゲーム中とみなす）。走行中の生成チェーンは `game_watch.GameWatch` で常時見張り、ゲームが始まったら即 VRAM を返して止める。
 - **ローカルサービスの生死は `curl.exe` で確かめる（`curl` と書かない）**（2026-11-15 キュウチャがPowerShellの`curl`＝`Invoke-WebRequest`別名で `-m` が曖昧エラー→「ComfyUI 8188 応答せず」と誤報告。実際は200）。例: `curl.exe -s -m 5 -o NUL -w "%{http_code}" http://127.0.0.1:****/system_stats`。`docker ps` が `npipe ... permission denied` を返すのはサンドボックス側の問題＝「Dockerが落ちている」と結論しない。
 - **日本語ファイルを PowerShell で読む時は `Get-Content -Encoding UTF8`**（付けないとShift-JISとして読まれ化ける＝2026-11-14 キュウチャが「りんご3個」を「りんごの種」と誤読）。Python なら `encoding="utf-8"`。
 - **入口ファイルの控え（.bak）は `00_Shared_Context/_backup/entrypoints/` に置く**。リポジトリ直下に控え・試し出力・スクショを置かない（直下は入口だけ）。
