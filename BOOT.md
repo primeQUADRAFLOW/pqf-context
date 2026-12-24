@@ -4,7 +4,7 @@
 > `00_Shared_Context/BOOT_BRIEF.md` ただ1つで、このページはそこから機械生成されています。
 > このページを編集しても正典は変わりません（次回の発行で上書きされます）。
 >
-> 内容ID: `d96345326cbc1661`（正典が変わるとこの値が変わります）
+> 内容ID: `692c4062baf5ce5d`（正典が変わるとこの値が変わります）
 
 ---
 
@@ -44,6 +44,7 @@
   - **H3-Image は明示時のみ**: `daily_beauty.py run --engine=h3` を手で付けた時だけ使う手動用（コードは残置）。日次・Instagram選定候補・個別美女生成の既定にしない。H3 を使う時の `mao` 第1正本は額短め正規版 `31_Media/ai_beauty_daily/mao/20261118/mao_20261118_canon_short_forehead.png`（2026-11-18 オーナー決定・元の長い額に戻さない）。
   - **FaceLock は全面禁止（2026-11-23 オーナー決定・品質劣化のため）**: `lock_min` 等の顔寄せ後処理（inswapper による顔差し替え・混合）はどの経路でも使わない。日次から `realism_portrait.make` を呼ぶ時は必ず `facelock=False` を渡す（同関数の既定 `True` は他スクリプト用で日次には使わない）。
   - **本人度の確認と合格ライン**: FaceLock なしの**生の** ArcFace 一致度を必ず実測して台帳へ記録する。**基準は rei／jura／mao が「本番LoRAの学習画像の重心」**（rei 12枚／jura 8枚／mao 17枚の埋め込み平均＝`<char>_lora_centroid`・`build_lora_centroid_refs.py` が作る・2026-12-14 PQF決定）、**合格ラインは学習重心 `0.65`**（`LORA_CENTROID_PASS`・3人共通・下げない）。**yua は従来の正本 `yua`・生 `0.65`**（`YUA_RAW_PASS`・指示範囲外）。手で測る時は `python .claude/skills/h3-adult-video-prompt/scripts/facelock.py score --ref <rei|jura|mao>_lora_centroid <画像>`（採点だけ・顔は変えない）。台帳の `sim_basis`（`lora_centroid_v1`）で基準を区別し、`sim_basis` の無い2026-12-15分以前の行は旧基準（見本比・線0.80）＝過去分は書き換えない。0.65 に届かせるために FaceLock を使わない。未達は乱数を変えて作り直し（1枚あたり `MAX_ATTEMPTS = 2` 回）、届かなければ最良の1枚を `pass=false`（不合格）で記録し不足を数値で報告する＝**0.65未満を最良採用で合格扱いにしない**。動画の全コマ最小値（App65 `ARCFACE_PASS`）は別指標で 0.65 のまま。測らずに「本人再現を確認」と書かない。
+  - **⏸ 一時停止中（2026-12-24 PQF承認・再開の指示があるまで）**: 3美女（rei／jura／mao）の日次生成（36枚/日）と週次IG予約は止めている。下の段取り・週次の記述は再開後にだけ適用する。素材・LoRA・道具は削除せず保持。再開＝`python 10_Projects/App65_BeautyInstaSelector/tools/pause_beauty.py off`（PQFの指示がある時だけ）。
   - **日次の段取り**: 生成順 `rei → jura → mao`、1人12枚×3人＝36枚/日、時間枠ガード7.5時間。**yua は毎日の生成から外した**（2026-12-14 PQF決定・日次タスクは `--chars=rei,jura,mao`）。
   - **撮り方v4（2026-12-21分から・PQF承認 2026-12-20）**: 日次は @yua_mikami型・確定版（他撮り・縦3:4・背景が主役・歯を見せない微笑・首かしげ）＋人別一致度レバー（髪のシルエット維持）。3枚＝1枚目 背景＋腰上／2枚目 全身／3枚目 寄り・小物。**v4.1（2026-12-21 PQF決定）＝顔アップ定番（1人1日最低2枚）・可愛さ重視・チークは入れない**（微笑・口すぼめ・首かしげ・まつ毛と涙袋・肌の明るさ・艶リップで作る）。**v4.2（2026-12-24 改善）＝ハンドバッグ強制廃止・ポーズ多様化・`v4_detail` も Krea2 直生成化・年末年始新場面10件追加・週次選定は直近重複排除と 12/16 以降優先**。合格線0.65・FaceLock禁止は不変。詳細＝`10_Projects/App_C02_GenStudio/ai_beauty/DAILY_BEAUTY_RULES.md`。週次バッチにビフォーアフター・コラージュを週1枚/人入れる（PQF承認後にだけ予約）。
   - **1枚目のプロンプトは Strata（SC117 abliterated）が書く**（2026-12-13 PQF採用「この方式でいきます」）: 生成前に `ai_beauty/strata_prompt_stage.py` が全員分を一括で書かせ（構図は胸から上・顔は上1/3・45〜75語・顔を決める部分は日次と同じ物を前置）、Strata を止めて VRAM・RAM を返してから ComfyUI で生成する（同時稼働させない）。条件（空きRAM16GB等）が揃わない日は従来の `build_prompt` で作り、台帳の `prompt_src` に残す。
